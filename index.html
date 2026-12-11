@@ -28,6 +28,8 @@
         --green: #1d7a43;
         --green-soft: #dcf0e2;
         --hero-ink: #ffffff;
+        --btn-bg: #0b6e6b;
+        --btn-ink: #ffffff;
         --shadow: 0 14px 34px rgba(7, 60, 66, .10);
         --shadow-sm: 0 6px 18px rgba(7, 60, 66, .08);
         --radius: 22px;
@@ -47,6 +49,8 @@
           --amber-soft: #3d2c12;
           --green: #6fd598;
           --green-soft: #173a28;
+          --btn-bg: #3ec2b8;
+          --btn-ink: #04282c;
           --shadow: 0 14px 34px rgba(0,0,0,.35);
           --shadow-sm: 0 6px 18px rgba(0,0,0,.3);
         }
@@ -206,6 +210,26 @@
       .detail-rows .row .k { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
       .detail-rows .row .v { font-weight: 700; margin-top: 2px; }
       .detail-rows .row .v.big { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.32rem; font-weight: 800; }
+      .photos-btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        background: var(--btn-bg); color: var(--btn-ink); text-decoration: none;
+        font-weight: 800; font-size: .95rem; border-radius: 999px;
+        padding: 11px 20px; min-height: 44px; margin: 4px 0 14px;
+        box-shadow: var(--shadow-sm);
+      }
+      .photos-btn svg { width: 18px; height: 18px; flex: none; }
+      .photos-btn .ext { width: 14px; height: 14px; opacity: .85; }
+      .photos-btn:active { transform: scale(.98); }
+      .nearby { margin-top: 18px; }
+      .nearby h3 { margin: 0 0 3px; font-size: 1rem; }
+      .nearby .nearby-sub { color: var(--ink-soft); font-size: .88rem; margin: 0 0 11px; }
+      .nearby-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .nearby-list li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-2); border-radius: 14px; padding: 13px 15px; }
+      .nearby-list .pin { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-deep); display: grid; place-items: center; }
+      .nearby-list .pin svg { width: 16px; height: 16px; }
+      .nearby-list .nm { font-weight: 800; font-size: .95rem; line-height: 1.3; }
+      .nearby-list .ds { color: var(--ink-soft); font-size: .86rem; margin-top: 1px; }
+      @media (max-width: 640px) { .nearby-list { grid-template-columns: 1fr; } }
       .callout { margin-top: 16px; background: var(--amber-soft); border-radius: 14px; padding: 13px 15px; font-size: .93rem; }
       .callout strong { color: var(--amber); }
       .callout.green { background: var(--green-soft); }
@@ -795,6 +819,11 @@
             <span class="leg-name">Apartamento de 3 quartos · Apto 203, Vila Nobre</span>
             <span class="badge ok">Reservada e paga</span>
           </div>
+          <a class="photos-btn" href="https://www.booking.com/hotel/br/203-vila-nobre-vitoria-graca-3qts-ar-na-suite-wi-fi-280mb-a-500m-da-praia.pt-br.html?checkin=2027-01-22&amp;checkout=2027-01-24&amp;group_adults=5&amp;no_rooms=1" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>
+            Abrir fotos
+            <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
           <div class="detail-rows">
             <div class="row"><div class="k">Endereço</div><div class="v">Av. Saturnino Rangel Mauro · Jardim Camburi, Vitória</div></div>
             <div class="row"><div class="k">Anfitriã</div><div class="v">VERDI CASAS LTDA</div></div>
@@ -804,6 +833,28 @@
             <div class="row"><div class="k">Por pessoa (÷ 5)</div><div class="v big">R$ 306,62</div></div>
             <div class="row"><div class="k">Situação</div><div class="v">Pago no cartão do Isac</div></div>
             <div class="row"><div class="k">Documentos</div><div class="v">Enviados à anfitriã</div></div>
+          </div>
+          <div class="nearby">
+            <h3>Por perto</h3>
+            <p class="nearby-sub">O que fica ao redor do apartamento, para aproveitar sem depender do carro.</p>
+            <ul class="nearby-list">
+              <li>
+                <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2.5 0 2.5 1.5 5 1.5S9.5 18 12 18s2.5 1.5 5 1.5 2.5-1.5 5-1.5"/><path d="M2 13c2.5 0 2.5 1.5 5 1.5S9.5 13 12 13s2.5 1.5 5 1.5 2.5-1.5 5-1.5"/><circle cx="17" cy="5.5" r="2.5"/></svg></span>
+                <div><div class="nm">Praia de Jardim Camburi</div><div class="ds">A 500 m a pé do apartamento.</div></div>
+              </li>
+              <li>
+                <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.2-6.5-10.3A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.7C18.5 15.8 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span>
+                <div><div class="nm">Centro de Vitória</div><div class="ds">A 1,3 km do apartamento.</div></div>
+              </li>
+              <li>
+                <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18a7 7 0 0 1 14 0"/><path d="M2 18h20M12 5V3M4.9 8.9L3.5 7.5M19.1 8.9l1.4-1.4M2 21.5h20"/></svg></span>
+                <div><div class="nm">Praia do Canto e Praça do Papa</div><div class="ds">No bairro vizinho — bons para ver o pôr do sol.</div></div>
+              </li>
+              <li>
+                <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2.5 0 2.5 1.5 5 1.5S9.5 18 12 18s2.5 1.5 5 1.5 2.5-1.5 5-1.5"/><path d="M6 14c1-4.5 4.5-7 9-7-1 4.5-4.5 7-9 7z"/><path d="M6 14c2.5-2.5 5.5-4.5 9-7"/></svg></span>
+                <div><div class="nm">Ilha do Boi</div><div class="ds">Praia próxima, boa para snorkel.</div></div>
+              </li>
+            </ul>
           </div>
           <div class="locator">
             <div>
