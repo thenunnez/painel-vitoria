@@ -255,6 +255,18 @@
       .pc-rest .k { font-size: .76rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); }
       .pc-rest .v { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.28rem; font-weight: 800; color: var(--teal-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+
+      /* ---------- Resumo ---------- */
+      .resumo-sec { padding-top: 22px; }
+      .resumo-card { padding: 20px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+      .resumo-card h2 { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); font-weight: 800; line-height: 1.12; }
+      .resumo-card .sub { margin: 4px 0 0; color: var(--ink-soft); font-size: .95rem; max-width: 34rem; }
+      .resumo-names { display: flex; flex-wrap: wrap; gap: 7px; margin-left: auto; max-width: 360px; }
+      .resumo-names span { background: var(--teal-soft); color: var(--teal-deep); border-radius: 999px; padding: 6px 12px; font-size: .86rem; font-weight: 800; }
+      #valores .per-person-head:first-child { margin-top: 2px; }
+      .cost-divider { margin-top: 26px; }
+      @media (max-width: 860px) { .resumo-names { margin-left: 0; } }
+
       /* ---------- Agenda ---------- */
       .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
       .timeline li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 17px 19px; display: flex; gap: 17px; }
@@ -317,11 +329,11 @@
       <div class="wrap hero-inner">
         <span class="place">Espírito Santo · Janeiro de 2027</span>
         <h1>Vitória em 5, de trem.</h1>
-        <p class="lede">Quatro dias no roteiro, três dias de passeio: o mar de Vitória, a Pedra Azul e o Buda de Ibiraçu — ida e volta no trem noturno da Vale.</p>
+        <p class="lede">Três dias de passeio — o mar de Vitória, a Pedra Azul e o Buda de Ibiraçu — com ida e volta no trem noturno da Vale.</p>
         <div class="hero-meta">
           <span class="chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-            Qui 21 → Seg 25 de janeiro
+            22 a 24 de janeiro de 2027
           </span>
           <span class="chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.9-.3 4.6 1.4 5 4.4"/></svg>
@@ -338,14 +350,27 @@
     <div class="wrap">
 
       <nav class="jump" aria-label="Ir para">
+        <a href="#resumo">Resumo</a>
+        <a href="#valores">Quanto falta pagar</a>
         <a href="#roteiro">Dia a dia</a>
-        <a href="#destinos">Destinos em fotos</a>
+        <a href="#agenda">Agenda</a>
         <a href="#trem">O trem</a>
         <a href="#hospedagem">Hospedagem</a>
-        <a href="#carro">Carro e grupo</a>
-        <a href="#valores">Valores</a>
-        <a href="#agenda">Agenda</a>
+        <a href="#carro">Carro</a>
       </nav>
+
+      <!-- RESUMO DA VIAGEM -->
+      <section id="resumo" class="resumo-sec">
+        <div class="card resumo-card">
+          <div>
+            <h2>Vitória, 22 a 24 de janeiro de 2027</h2>
+            <p class="sub">5 pessoas, três dias de passeio. Ida no trem noturno de quinta, 21/01, e volta no domingo, 24/01, com chegada a BH na segunda de manhã.</p>
+          </div>
+          <div class="resumo-names" aria-label="Quem vai">
+            <span>Isac</span><span>Herbert</span><span>Erislene</span><span>Nayara</span><span>Maria Eduarda</span>
+          </div>
+        </div>
+      </section>
 
       <!-- QUICK FACTS -->
       <div class="facts" aria-label="Resumo da viagem">
@@ -371,6 +396,117 @@
         </div>
       </div>
 
+      <!-- VALORES -->
+      <section id="valores">
+        <div class="sec-head">
+          <h2>Quanto falta pagar por pessoa</h2>
+          <p class="sub">Total por pessoa: <strong>R$ 637,03</strong>. Item riscado é item já pago por aquela pessoa — embaixo de cada nome, o que ainda falta pagar.</p>
+        </div>
+        <div class="card pad">
+          <div class="per-person-head">
+            <h3>Por pessoa, item a item</h3>
+            <p>Trem de ida, trem de volta, hospedagem e carro — nessa ordem em cada cartão.</p>
+          </div>
+          <div class="per-person">
+            <div class="pc-card">
+              <div class="pc-head"><span class="avatar">IN</span><span class="nm">Isac<span>Pagou a hospedagem de todos no cartão</span></span></div>
+              <ul class="pc-items">
+                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="paid"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="paid"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Pago</span></li>
+                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
+              </ul>
+              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 156,41</span></div>
+              <p style="margin:6px 0 0;color:var(--ink-soft);font-size:.82rem">Só o carro, a pagar na loja na retirada.</p>
+            </div>
+
+            <div class="pc-card">
+              <div class="pc-head"><span class="avatar">NM</span><span class="nm">Nayara</span></div>
+              <ul class="pc-items">
+                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="paid"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="paid"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Pago</span></li>
+                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
+              </ul>
+              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 156,41</span></div>
+            </div>
+
+            <div class="pc-card">
+              <div class="pc-head"><span class="avatar">HA</span><span class="nm">Herbert</span></div>
+              <ul class="pc-items">
+                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="paid"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="due"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Falta</span></li>
+                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
+              </ul>
+              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 463,03</span></div>
+            </div>
+
+            <div class="pc-card">
+              <div class="pc-head"><span class="avatar">EG</span><span class="nm">Erislene</span></div>
+              <ul class="pc-items">
+                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="paid"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="due"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Falta</span></li>
+                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
+              </ul>
+              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 463,03</span></div>
+            </div>
+
+            <div class="pc-card">
+              <div class="pc-head"><span class="avatar">ME</span><span class="nm">Maria Eduarda<span>Duda</span></span></div>
+              <ul class="pc-items">
+                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="due"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Falta</span></li>
+                <li class="due"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Falta</span></li>
+                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
+              </ul>
+              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 550,03</span></div>
+            </div>
+          </div>
+
+          <div class="per-person-head cost-divider">
+            <h3>Como o total é formado</h3>
+            <p>Tudo dividido por 5 — trem, hospedagem e carro.</p>
+          </div>
+          <div class="cost-row">
+            <div class="what">
+              <div class="t">Trem de ida · BH → Pedro Nolasco</div>
+              <div class="d">Qui 21/01 às 19:00 · econômica · R$ 435,00 no total</div>
+            </div>
+            <span class="badge ok">Pago por todos</span>
+            <div class="nums"><div class="pp">R$ 87,00</div><div class="tt">por pessoa</div></div>
+          </div>
+          <div class="cost-row">
+            <div class="what">
+              <div class="t">Trem de volta · Pedro Nolasco → BH</div>
+              <div class="d">Dom 24/01 às 18:00 · econômica · R$ 435,00 no total</div>
+            </div>
+            <span class="badge wait">Maria Eduarda deve R$ 87,00</span>
+            <div class="nums"><div class="pp">R$ 87,00</div><div class="tt">por pessoa</div></div>
+          </div>
+          <div class="cost-row">
+            <div class="what">
+              <div class="t">Hospedagem · Jardim Camburi</div>
+              <div class="d">22 a 24/01 · 3 quartos · R$ 1.533,08 no total · paga no cartão do Isac</div>
+            </div>
+            <span class="badge ok">Reservada e paga</span>
+            <div class="nums"><div class="pp">R$ 306,62</div><div class="tt">por pessoa</div></div>
+          </div>
+          <div class="cost-row">
+            <div class="what">
+              <div class="t">Carro · Movida SUV</div>
+              <div class="d">22 a 24/01 · VIX · R$ 782,06 no total · a pagar na loja, no cartão do Isac</div>
+            </div>
+            <span class="badge ok">Confirmada</span>
+            <div class="nums"><div class="pp">R$ 156,41</div><div class="tt">por pessoa</div></div>
+          </div>
+          <div class="cost-total">
+            <div class="k">Total por pessoa<span class="s">Viagem completa: R$ 3.185,14 no total · centavos arredondados na divisão</span></div>
+            <div class="v">R$ 637,03</div>
+          </div>
+        </div>
+      </section>
       <!-- ROTEIRO DIA A DIA -->
       <section id="roteiro">
         <div class="sec-head">
@@ -456,7 +592,6 @@
 
         </div>
       </section>
-
       <!-- DESTINOS EM FOTOS -->
       <section id="destinos">
         <div class="sec-head">
@@ -494,7 +629,88 @@
           </figure>
         </div>
       </section>
-
+      <!-- AGENDA -->
+      <section id="agenda">
+        <div class="sec-head">
+          <h2>O que fazer, e quando</h2>
+          <p class="sub">As tarefas da viagem, data a data — o que já foi feito aparece marcado.</p>
+        </div>
+        <ol class="timeline">
+          <li class="done">
+            <div class="when"><div class="d">Feito</div><div class="w">Concluído</div></div>
+            <div>
+              <h3>Documentos enviados à anfitriã ✓</h3>
+              <p>Os documentos dos quatro acompanhantes (Herbert, Erislene, Nayara e Maria Eduarda) já foram enviados à anfitriã pelo WhatsApp.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when"><div class="d">24/12/2026</div><div class="w">Quinta</div></div>
+            <div>
+              <h3>Reservar a Pedra Azul no Agenda ES</h3>
+              <p>Quando o agendamento abrir, reservar as 5 entradas individuais para a Trilha das Piscinas Naturais no sábado 23/01, às 8h (ou 9h).</p>
+            </div>
+          </li>
+          <li>
+            <div class="when"><div class="d">20/01/2027</div><div class="w">Quarta</div></div>
+            <div>
+              <h3>Conferir a previsão do tempo</h3>
+              <p>Olhar a previsão para Vitória e para a Pedra Azul antes de fechar as malas — serra e praia pedem roupas diferentes.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when"><div class="d">21/01/2027</div><div class="w">Quinta</div></div>
+            <div>
+              <h3>Check-in e embarque da ida</h3>
+              <p>Fazer o check-in do trem de ida e embarcar às 19:00 em Belo Horizonte. Carro 22, assentos 50, 51, 54, 55 e 58.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when"><div class="d">22/01/2027</div><div class="w">Sexta</div></div>
+            <div>
+              <h3>Chegada, carro e hospedagem</h3>
+              <p>Chegada às 8:15 em Pedro Nolasco. Uber da estação ao aeroporto e retirada do carro no VIX às 10:00 — as malas ficam no carro. Depois da retirada, enviar o CRLV à anfitriã. Check-in na hospedagem a partir das 14:00.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when"><div class="d">24/01/2027</div><div class="w">Domingo</div></div>
+            <div>
+              <h3>Despedida e trem de volta</h3>
+              <p>Check-out da hospedagem até as 11:00. Devolução do carro no VIX às 16:00. Check-in do trem de volta e embarque às 18:00 em Pedro Nolasco — chegada a BH na segunda, 25/01, às 7:50.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <!-- PENDÊNCIAS -->
+      <section id="pendencias">
+        <div class="sec-head">
+          <h2>O que falta resolver</h2>
+          <p class="sub">Só o que ainda está em aberto — documentos e hospedagem já estão resolvidos.</p>
+        </div>
+        <ul class="pending">
+          <li>
+            <span class="dot teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+            <div>
+              <h3>Agendar a Pedra Azul (~24/12)</h3>
+              <p>As 5 entradas das 8h para a Trilha das Piscinas Naturais dependem da abertura do agendamento no Agenda ES, esperada para 24 de dezembro.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v9"/><circle cx="12" cy="18" r="0.5" fill="currentColor"/></svg></span>
+            <div>
+              <h3>Maria Eduarda deve R$ 87,00</h3>
+              <p>É a única parte da viagem ainda não paga por ela: a passagem de volta do trem. Todo o resto — ida, hospedagem e carro — está pago ou reservado.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12l2 2 4-4.5"/></svg></span>
+            <div>
+              <h3>Check-in do trem</h3>
+              <p>Fazer na véspera ou no dia de cada embarque — ida em 21/01 e volta em 24/01.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="discarded">Ficou de fora do roteiro: <s>lancha privativa na Baía de Vitória</s> (R$ 480–660 por pessoa, mínimo de 4h) e <s>passeio de escuna</s>, aparentemente suspenso.</p>
+      </section>
       <!-- TREM -->
       <section id="trem">
         <div class="sec-head">
@@ -568,7 +784,6 @@
           </div>
         </div>
       </section>
-
       <!-- HOSPEDAGEM -->
       <section id="hospedagem">
         <div class="sec-head">
@@ -602,7 +817,6 @@
           </div>
         </div>
       </section>
-
       <!-- CARRO + GRUPO -->
       <section id="carro">
         <div class="sec-head">
@@ -655,198 +869,6 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- VALORES -->
-      <section id="valores">
-        <div class="sec-head">
-          <h2>Valores da viagem</h2>
-          <p class="sub">Tudo dividido por 5 — quanto sai para cada um.</p>
-        </div>
-        <div class="card pad">
-          <div class="cost-row">
-            <div class="what">
-              <div class="t">Trem de ida · BH → Pedro Nolasco</div>
-              <div class="d">Qui 21/01 às 19:00 · econômica · R$ 435,00 no total</div>
-            </div>
-            <span class="badge ok">Pago por todos</span>
-            <div class="nums"><div class="pp">R$ 87,00</div><div class="tt">por pessoa</div></div>
-          </div>
-          <div class="cost-row">
-            <div class="what">
-              <div class="t">Trem de volta · Pedro Nolasco → BH</div>
-              <div class="d">Dom 24/01 às 18:00 · econômica · R$ 435,00 no total</div>
-            </div>
-            <span class="badge wait">Maria Eduarda deve R$ 87,00</span>
-            <div class="nums"><div class="pp">R$ 87,00</div><div class="tt">por pessoa</div></div>
-          </div>
-          <div class="cost-row">
-            <div class="what">
-              <div class="t">Hospedagem · Jardim Camburi</div>
-              <div class="d">22 a 24/01 · 3 quartos · R$ 1.533,08 no total · paga no cartão do Isac</div>
-            </div>
-            <span class="badge ok">Reservada e paga</span>
-            <div class="nums"><div class="pp">R$ 306,62</div><div class="tt">por pessoa</div></div>
-          </div>
-          <div class="cost-row">
-            <div class="what">
-              <div class="t">Carro · Movida SUV</div>
-              <div class="d">22 a 24/01 · VIX · R$ 782,06 no total · a pagar na loja, no cartão do Isac</div>
-            </div>
-            <span class="badge ok">Confirmada</span>
-            <div class="nums"><div class="pp">R$ 156,41</div><div class="tt">por pessoa</div></div>
-          </div>
-          <div class="cost-total">
-            <div class="k">Total por pessoa<span class="s">Viagem completa: R$ 3.185,14 no total · centavos arredondados na divisão</span></div>
-            <div class="v">R$ 637,03</div>
-          </div>
-
-          <div class="per-person-head">
-            <h3>Total por pessoa — o que já foi pago</h3>
-            <p>Item riscado é item já pago por aquela pessoa. Embaixo de cada nome, o que ainda falta pagar.</p>
-          </div>
-          <div class="per-person">
-            <div class="pc-card">
-              <div class="pc-head"><span class="avatar">IN</span><span class="nm">Isac<span>Pagou a hospedagem de todos no cartão</span></span></div>
-              <ul class="pc-items">
-                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="paid"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="paid"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Pago</span></li>
-                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
-              </ul>
-              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 156,41</span></div>
-              <p style="margin:6px 0 0;color:var(--ink-soft);font-size:.82rem">Só o carro, a pagar na loja na retirada.</p>
-            </div>
-
-            <div class="pc-card">
-              <div class="pc-head"><span class="avatar">HA</span><span class="nm">Herbert</span></div>
-              <ul class="pc-items">
-                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="paid"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="due"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Falta</span></li>
-                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
-              </ul>
-              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 463,03</span></div>
-            </div>
-
-            <div class="pc-card">
-              <div class="pc-head"><span class="avatar">EG</span><span class="nm">Erislene</span></div>
-              <ul class="pc-items">
-                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="paid"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="due"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Falta</span></li>
-                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
-              </ul>
-              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 463,03</span></div>
-            </div>
-
-            <div class="pc-card">
-              <div class="pc-head"><span class="avatar">NM</span><span class="nm">Nayara</span></div>
-              <ul class="pc-items">
-                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="paid"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="paid"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Pago</span></li>
-                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
-              </ul>
-              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 156,41</span></div>
-            </div>
-
-            <div class="pc-card">
-              <div class="pc-head"><span class="avatar">ME</span><span class="nm">Maria Eduarda<span>Duda</span></span></div>
-              <ul class="pc-items">
-                <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="due"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Falta</span></li>
-                <li class="due"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Falta</span></li>
-                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
-              </ul>
-              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 550,03</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- AGENDA -->
-      <section id="agenda">
-        <div class="sec-head">
-          <h2>O que fazer, e quando</h2>
-          <p class="sub">As tarefas da viagem, data a data — o que já foi feito aparece marcado.</p>
-        </div>
-        <ol class="timeline">
-          <li class="done">
-            <div class="when"><div class="d">Feito</div><div class="w">Concluído</div></div>
-            <div>
-              <h3>Documentos enviados à anfitriã ✓</h3>
-              <p>Os documentos dos quatro acompanhantes (Herbert, Erislene, Nayara e Maria Eduarda) já foram enviados à anfitriã pelo WhatsApp.</p>
-            </div>
-          </li>
-          <li>
-            <div class="when"><div class="d">24/12/2026</div><div class="w">Quinta</div></div>
-            <div>
-              <h3>Reservar a Pedra Azul no Agenda ES</h3>
-              <p>Quando o agendamento abrir, reservar as 5 entradas individuais para a Trilha das Piscinas Naturais no sábado 23/01, às 8h (ou 9h).</p>
-            </div>
-          </li>
-          <li>
-            <div class="when"><div class="d">20/01/2027</div><div class="w">Quarta</div></div>
-            <div>
-              <h3>Conferir a previsão do tempo</h3>
-              <p>Olhar a previsão para Vitória e para a Pedra Azul antes de fechar as malas — serra e praia pedem roupas diferentes.</p>
-            </div>
-          </li>
-          <li>
-            <div class="when"><div class="d">21/01/2027</div><div class="w">Quinta</div></div>
-            <div>
-              <h3>Check-in e embarque da ida</h3>
-              <p>Fazer o check-in do trem de ida e embarcar às 19:00 em Belo Horizonte. Carro 22, assentos 50, 51, 54, 55 e 58.</p>
-            </div>
-          </li>
-          <li>
-            <div class="when"><div class="d">22/01/2027</div><div class="w">Sexta</div></div>
-            <div>
-              <h3>Chegada, carro e hospedagem</h3>
-              <p>Chegada às 8:15 em Pedro Nolasco. Uber da estação ao aeroporto e retirada do carro no VIX às 10:00 — as malas ficam no carro. Depois da retirada, enviar o CRLV à anfitriã. Check-in na hospedagem a partir das 14:00.</p>
-            </div>
-          </li>
-          <li>
-            <div class="when"><div class="d">24/01/2027</div><div class="w">Domingo</div></div>
-            <div>
-              <h3>Despedida e trem de volta</h3>
-              <p>Check-out da hospedagem até as 11:00. Devolução do carro no VIX às 16:00. Check-in do trem de volta e embarque às 18:00 em Pedro Nolasco — chegada a BH na segunda, 25/01, às 7:50.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- PENDÊNCIAS -->
-      <section id="pendencias">
-        <div class="sec-head">
-          <h2>O que falta resolver</h2>
-          <p class="sub">Só o que ainda está em aberto — documentos e hospedagem já estão resolvidos.</p>
-        </div>
-        <ul class="pending">
-          <li>
-            <span class="dot teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
-            <div>
-              <h3>Agendar a Pedra Azul (~24/12)</h3>
-              <p>As 5 entradas das 8h para a Trilha das Piscinas Naturais dependem da abertura do agendamento no Agenda ES, esperada para 24 de dezembro.</p>
-            </div>
-          </li>
-          <li>
-            <span class="dot amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v9"/><circle cx="12" cy="18" r="0.5" fill="currentColor"/></svg></span>
-            <div>
-              <h3>Maria Eduarda deve R$ 87,00</h3>
-              <p>É a única parte da viagem ainda não paga por ela: a passagem de volta do trem. Todo o resto — ida, hospedagem e carro — está pago ou reservado.</p>
-            </div>
-          </li>
-          <li>
-            <span class="dot teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12l2 2 4-4.5"/></svg></span>
-            <div>
-              <h3>Check-in do trem</h3>
-              <p>Fazer na véspera ou no dia de cada embarque — ida em 21/01 e volta em 24/01.</p>
-            </div>
-          </li>
-        </ul>
-        <p class="discarded">Ficou de fora do roteiro: <s>lancha privativa na Baía de Vitória</s> (R$ 480–660 por pessoa, mínimo de 4h) e <s>passeio de escuna</s>, aparentemente suspenso.</p>
       </section>
 
       <footer>
