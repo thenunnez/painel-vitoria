@@ -968,32 +968,6 @@
         setInterval(tick, 60000);
       })();
 
-      // Grupo do WhatsApp: entrada liberada só a partir de 03/01/2027 (America/Sao_Paulo = UTC-3).
-      // Antes disso o botão fica desativado e sem link; na data, ele passa a funcionar sozinho.
-      (function () {
-        var unlockAt = new Date('2027-01-03T00:00:00-03:00').getTime();
-        var btn = document.getElementById('wa-btn');
-        var note = document.getElementById('wa-note');
-        function check() {
-          if (Date.now() >= unlockAt) {
-            btn.href = 'https://chat.whatsapp.com/Emti5KsqTphB83bBBALoU3?s=cl&p=i&iam=2';
-            btn.target = '_blank';
-            btn.rel = 'noopener noreferrer';
-            btn.classList.remove('is-disabled');
-            btn.removeAttribute('aria-disabled');
-            note.textContent = 'Entrada liberada — toque no botão para entrar no grupo.';
-            return true;
-          }
-          return false;
-        }
-        btn.addEventListener('click', function (e) {
-          if (Date.now() < unlockAt) e.preventDefault();
-        });
-        if (!check()) {
-          var timer = setInterval(function () { if (check()) clearInterval(timer); }, 60000);
-        }
-      })();
-
       // Copiar códigos (localizador, confirmação e reserva do carro)
       document.querySelectorAll('[data-copy]').forEach(function (btn) {
         btn.addEventListener('click', function () {
