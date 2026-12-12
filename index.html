@@ -321,7 +321,7 @@
       .timeline p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
 
       /* ---------- Pending ---------- */
-      .pending { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .pending { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .pending li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 17px 18px; box-shadow: var(--shadow-sm); }
       .pending .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 10px; }
       .pending .dot svg { width: 14px; height: 14px; }
@@ -507,14 +507,15 @@
             </div>
 
             <div class="pc-card">
-              <div class="pc-head"><span class="avatar">ME</span><span class="nm">Maria Eduarda<span>Duda</span></span></div>
+              <div class="pc-head"><span class="avatar">ME</span><span class="nm">Maria Eduarda<span>Duda · pagou o valor total</span></span></div>
               <ul class="pc-items">
                 <li class="paid"><span class="lbl">Trem de ida</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
-                <li class="due"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Falta</span></li>
-                <li class="due"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Falta</span></li>
-                <li class="due"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Falta</span></li>
+                <li class="paid"><span class="lbl">Trem de volta</span><span class="val">R$ 87,00</span><span class="st">Pago</span></li>
+                <li class="paid"><span class="lbl">Hospedagem</span><span class="val">R$ 306,62</span><span class="st">Pago</span></li>
+                <li class="paid"><span class="lbl">Carro</span><span class="val">R$ 156,41</span><span class="st">Pago</span></li>
               </ul>
-              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 550,03</span></div>
+              <div class="pc-rest"><span class="k">Falta pagar</span><span class="v">R$ 0,00</span></div>
+              <p style="margin:6px 0 0;color:var(--green);font-size:.82rem;font-weight:700">Tudo pago — nada pendente.</p>
             </div>
           </div>
 
@@ -535,7 +536,7 @@
               <div class="t">Trem de volta · Pedro Nolasco → BH</div>
               <div class="d">Dom 24/01 às 18:00 · econômica · R$ 435,00 no total</div>
             </div>
-            <span class="badge wait">Maria Eduarda deve R$ 87,00</span>
+            <span class="badge ok">Pago por todos</span>
             <div class="nums"><div class="pp">R$ 87,00</div><div class="tt">por pessoa</div></div>
           </div>
           <div class="cost-row">
@@ -748,13 +749,6 @@
             </div>
           </li>
           <li>
-            <span class="dot amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v9"/><circle cx="12" cy="18" r="0.5" fill="currentColor"/></svg></span>
-            <div>
-              <h3>Maria Eduarda deve R$ 87,00</h3>
-              <p>É a única parte da viagem ainda não paga por ela: a passagem de volta do trem. Todo o resto — ida, hospedagem e carro — está pago ou reservado.</p>
-            </div>
-          </li>
-          <li>
             <span class="dot teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12l2 2 4-4.5"/></svg></span>
             <div>
               <h3>Check-in do trem</h3>
@@ -832,7 +826,7 @@
                 <div class="tf"><div class="k">Classe</div><div class="v">Econômica</div></div>
                 <div class="tf"><div class="k">Check-in</div><div class="v">Na véspera ou no dia</div></div>
               </div>
-              <p class="leg-note">R$ 87,00 por pessoa. Da volta, <strong>só a Maria Eduarda ainda não pagou</strong> os R$ 87,00 dela — os outros quatro estão quitados.</p>
+              <p class="leg-note">R$ 87,00 por pessoa — <strong>pago por todos</strong>.</p>
             </div>
           </div>
         </div>
